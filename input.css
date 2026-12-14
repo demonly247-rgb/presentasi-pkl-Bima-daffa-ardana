@@ -1,0 +1,80 @@
+
+@import "tailwindcss";
+
+body {
+    animation: pageFade 0.8s ease forwards;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.image-reveal {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+.image-reveal.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.image-hover {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.image-hover:hover {
+    transform: scale(1.035);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+nav {
+    animation: navDown 0.7s ease;
+}
+
+@keyframes navDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal,
+    .image-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
